@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "./styles.css";
+
+@theme {
+  /* Backgrounds */
+  --color-bg-primary: #0B0B0F;
+  --color-bg-surface: rgba(255, 255, 255, 0.05);
+
+  /* Text */
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+
+  /* Primary accent — Neon Purple */
+  --color-brand-purple: #A855F7;
+  --color-brand-pink: #EC4899;
+  --color-brand-blue: #38BDF8;
+  --color-brand-cyan: #38BDF8;
+  --color-brand-lavender: #C084FC;
+  --color-brand-violet: #6D28D9;
+
+  /* Legacy aliases (used by existing class names, now map to purple) */
+  --color-brand-rosegold: #A855F7;
+  --color-brand-softrose: #C084FC;
+
+  /* Button */
+  --color-btn-purple: #A855F7;
+  --color-btn-hover: #C084FC;
+  --color-btn-dark: rgba(255, 255, 255, 0.05);
+
+  /* Fonts */
+  --font-satoshi: 'Satoshi', sans-serif;
+  --font-clash: 'Clash Display', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: theme('colors.bg.primary');
+    color: theme('colors.text.primary');
+    font-family: theme('fontFamily.inter');
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: theme('fontFamily.clash');
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #09090B; }
+  ::-webkit-scrollbar-thumb { background: #A855F7; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C084FC; }
+}
+
+/* Purple glow utility */
+@layer utilities {
+  .glow-purple {
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1);
+  }
+  .glow-blue {
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.3), 0 0 60px rgba(56, 189, 248, 0.1);
+  }
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #A855F7, #38BDF8, #C084FC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Skills section custom animations */
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.4; }
+  50%       { transform: translateY(-18px) scale(1.15); opacity: 0.8; }
+}
+
+@keyframes spin-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes shimmer-border {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-particle { animation: float-particle ease-in-out infinite; }
+.animate-spin-slow       { animation: spin-slow 22s linear infinite; }
+
+/* Education section custom animations */
+@keyframes float-icon {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes float-icon-reverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-8deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.12; transform: scale(1) translate(0px, 0px); }
+  50% { opacity: 0.22; transform: scale(1.1) translate(15px, -15px); }
+}
+
+@keyframes border-glow-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-icon { animation: float-icon 5s ease-in-out infinite; }
+.animate-float-icon-reverse { animation: float-icon-reverse 6s ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse-slow 15s ease-in-out infinite; }
